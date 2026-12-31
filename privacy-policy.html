@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ReStart</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-logo-img" src="icons/icon-192.png" alt="ReStart Logo" />
+        <span class="brand-text">Re<span>Start</span></span>
+      </a>
+      <a href="index.html" class="btn btn-outline btn-sm">← Back</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:780px">
+      <span class="section-tag">Privacy Policy</span>
+      <h1 style="font-size:2.2rem;margin-bottom:1rem">ReStart Privacy Policy</h1>
+      <p style="margin-bottom:1.4rem">Effective date: December 30, 2026</p>
+
+      <div class="bento-card" style="margin-bottom:1rem">
+        <h3>1. Local-First Data Storage</h3>
+        <p>ReStart stores your student profile, hashed password (<code>PBKDF2-SHA256</code> with random salt), tasks, XP, break rewards, and session history strictly on your own device. We do not sell personal information or serve third-party ads.</p>
+      </div>
+
+      <div class="bento-card" style="margin-bottom:1rem">
+        <h3>2. Android Accessibility Service Disclosure</h3>
+        <p>On Android, ReStart's optional <code>FocusGuardService</code> uses the Accessibility API strictly to detect foreground app package names while a user-initiated focus session is active, so blocked social media or game apps can be redirected to the focus screen. It sets <code>canRetrieveWindowContent="false"</code> and never reads messages, passwords, or screen text.</p>
+      </div>
+
+      <div class="bento-card" style="margin-bottom:1rem">
+        <h3>3. Windows Process Monitoring</h3>
+        <p>On Windows, ReStart checks running application names only while an active study timer is running to close user-selected distracting apps and games. System processes and study browsers stay protected.</p>
+      </div>
+
+      <div class="bento-card">
+        <h3>4. Payments</h3>
+        <p>Studying with ReStart carries zero monthly subscription. Any optional or compulsory ₹100 early-exit unlock screen in the current build runs strictly in safe test mode with no real charge. Real payments in production will route exclusively through a verified merchant payment gateway.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

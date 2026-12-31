@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "ReStart — Study-Only Chrome Guard",
+  "version": "2.0.0",
+  "description": "100% free study guard for Windows & Chrome. Blocks all social media, Reels, Shorts, and browser games while keeping study channels open.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ReStart Focus Guard"
+  },
+  "icons": {
+    "128": "icon-192.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*", "*://instagram.com/*",
+        "*://*.whatsapp.com/*", "*://whatsapp.com/*",
+        "*://*.facebook.com/*", "*://facebook.com/*",
+        "*://*.fb.com/*", "*://*.snapchat.com/*",
+        "*://*.reddit.com/*", "*://*.x.com/*", "*://x.com/*",
+        "*://*.twitter.com/*", "*://twitter.com/*",
+        "*://*.threads.net/*", "*://*.tiktok.com/*",
+        "*://*.pinterest.com/*", "*://*.discord.com/*",
+        "*://*.twitch.tv/*", "*://*.poki.com/*",
+        "*://*.crazygames.com/*",
+        "*://*.youtube.com/*", "*://youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "study_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

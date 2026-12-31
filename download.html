@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Install ReStart — Windows &amp; Android</title>
+  <meta name="theme-color" content="#070a0d" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script>
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+      location.replace("./app.html");
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .dl-page { min-height: calc(100vh - 96px); display: grid; place-items: center; padding: 2.4rem 1rem 4rem; }
+    .dl-card {
+      width: min(650px, 100%);
+      background: #11181e;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 32px 80px -24px rgba(0,0,0,0.9);
+      text-align: center;
+    }
+    .dl-3d-wrap {
+      width: 110px; height: 110px; margin: 0 auto 1.2rem; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.75), 0 0 38px rgba(16,185,129,0.28);
+      animation: tiltFloat 3.6s ease-in-out infinite;
+    }
+    .dl-3d-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes tiltFloat {
+      0%, 100% { transform: perspective(600px) rotateY(-4deg) translateY(0); }
+      50% { transform: perspective(600px) rotateY(4deg) translateY(-7px); }
+    }
+    .dl-card h1 { font-size: clamp(1.75rem, 3.2vw, 2.3rem); margin: 0.4rem 0 0.55rem; }
+    .dl-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; font-size: 0.82rem; color: var(--text-muted); margin: 0.9rem 0 1.4rem; }
+    .inst-progress {
+      background: #070a0d; border: 1px solid rgba(255,255,255,0.1); border-radius: 13px;
+      padding: 1rem 1.15rem; margin: 1.1rem 0 1.35rem; text-align: left; display: none;
+    }
+    .inst-progress.show { display: block; }
+    .inst-top { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .inst-bar { height: 8px; background: #172129; border-radius: 999px; overflow: hidden; }
+    .inst-bar span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #facc15); transition: width 0.2s linear; }
+    .install-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: left; margin: 1.45rem 0 1.2rem; }
+    .istep { background: #0c1216; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.9rem; }
+    .istep strong { display: block; font-size: 0.83rem; color: #34d399; margin-bottom: 0.25rem; }
+    .istep p { font-size: 0.77rem; line-height: 1.45; }
+    .dl-status { margin-top: 0.85rem; font-size: 0.84rem; color: #34d399; font-weight: 600; min-height: 1.3em; }
+    .adv-link { display: inline-block; margin-top: 1.2rem; font-size: 0.75rem; color: var(--text-soft); text-decoration: underline; }
+    @media (max-width: 680px) { .install-steps { grid-template-columns: 1fr; } .dl-card { padding: 1.8rem 1.2rem; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-logo-img" src="icons/icon-192.png" alt="ReStart" />
+        <span class="brand-text">Re<span>Start</span></span>
+        <span class="brand-pill">FREE</span>
+      </a>
+      <a href="index.html" class="btn btn-outline btn-sm">← Back</a>
+    </div>
+  </header>
+
+  <main class="dl-page">
+    <section class="dl-card">
+      <div class="dl-3d-wrap"><img src="icons/icon-512.png" alt="ReStart 3D App Icon" /></div>
+      <span class="free-chip" id="osChip">1-CLICK APP INSTALL</span>
+      <h1 id="osTitle">Install ReStart</h1>
+      <p id="osDesc">Installs directly with its 3D app icon. Opens straight into your login, living Focus Tree, and AI Coach.</p>
+
+      <div class="dl-meta">
+        <span><strong>Version:</strong> 3.0</span>
+        <span><strong>Monthly Fee:</strong> ₹0</span>
+        <span><strong>Early Exit:</strong> ₹50</span>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="nativeInstallBtn">Install ReStart Now</button>
+
+      <div class="inst-progress" id="instBox">
+        <div class="inst-top"><span id="instLabel">Preparing install window…</span><span id="instPct" class="tabular">0%</span></div>
+        <div class="inst-bar"><span id="instFill"></span></div>
+      </div>
+
+      <p class="dl-status" id="installStatus"></p>
+      <div class="install-steps" id="stepsGrid"></div>
+
+      <div style="display:flex;gap:0.65rem;justify-content:center;flex-wrap:wrap;margin-top:0.4rem">
+        <a href="app.html" class="btn btn-outline btn-sm">Launch App Directly →</a>
+        <a href="privacy-policy.html" class="btn btn-ghost btn-sm">Privacy Policy</a>
+      </div>
+      <a class="adv-link" id="advSourceLink" href="downloads/ReStart-Windows-Setup.zip" download="ReStart-Windows-Setup.zip">Optional: Download 1-Click Windows File Manager Installer</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const isAndroid = /android/i.test(navigator.userAgent) || new URLSearchParams(location.search).get("os") === "android";
+      const btn = document.getElementById("nativeInstallBtn");
+      const status = document.getElementById("installStatus");
+      const steps = document.getElementById("stepsGrid");
+      const adv = document.getElementById("advSourceLink");
+
+      if (isAndroid) {
+        document.getElementById("osChip").textContent = "ANDROID · 1-CLICK INSTALL";
+        document.getElementById("osTitle").textContent = "Install ReStart on Android";
+        btn.textContent = "Install on Android";
+        steps.innerHTML = [
+          ["1. Tap Install", "Tap the button above or Chrome's ⋮ menu → Install app."],
+          ["2. 3D Launch", "Open ReStart from your home screen — zero ads inside."],
+          ["3. Grow Your Tree", "Sign up, verify mobile, and start your first 1-hr focus block."],
+        ].map(([h, p]) => `<div class="istep"><strong>${h}</strong><p>${p}</p></div>`).join("");
+        adv.href = "downloads/ReStart-Android-Project.zip";
+        adv.download = "ReStart-Android-Project.zip";
+        adv.textContent = "Developers: Download Native Android Studio Kotlin Project";
+      } else {
+        document.getElementById("osChip").textContent = "WINDOWS PC · 1-CLICK INSTALL";
+        document.getElementById("osTitle").textContent = "Install ReStart on Windows";
+        btn.textContent = "Install on Windows PC";
+        steps.innerHTML = [
+          ["1. Click Install", "Triggers Chrome/Edge's native install window in 1 click."],
+          ["2. Desktop Icon", "3D ReStart icon appears on Desktop, Taskbar & Start Menu."],
+          ["3. Grow Your Tree", "Opens standalone into login, Focus Tree & AI Coach."],
+        ].map(([h, p]) => `<div class="istep"><strong>${h}</strong><p>${p}</p></div>`).join("");
+      }
+
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        status.textContent = "Ready — click above to open the install window.";
+      });
+
+      function animateInstallWindow(onDone) {
+        const box = document.getElementById("instBox");
+        const fill = document.getElementById("instFill");
+        const pctEl = document.getElementById("instPct");
+        const lbl = document.getElementById("instLabel");
+        box.classList.add("show");
+        let p = 0;
+        const iv = setInterval(() => {
+          p = Math.min(100, p + 14);
+          fill.style.width = p + "%";
+          pctEl.textContent = p + "%";
+          lbl.textContent = p < 50 ? "Preparing ReStart 3D package…" : p < 95 ? "Opening system install window…" : "Ready!";
+          if (p >= 100) { clearInterval(iv); onDone(); }
+        }, 90);
+      }
+
+      btn.addEventListener("click", () => {
+        animateInstallWindow(async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const res = await deferredPrompt.userChoice;
+            status.textContent = res.outcome === "accepted"
+              ? "Installed! Open ReStart from your " + (isAndroid ? "Home Screen." : "Desktop or Start Menu.")
+              : "Install paused — click anytime to resume.";
+            deferredPrompt = null;
+          } else {
+            status.textContent = isAndroid
+              ? "Tap Chrome's ⋮ menu (top-right) → Install app."
+              : "Click the Install icon inside Chrome/Edge's address bar to finish.";
+          }
+        });
+      });
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

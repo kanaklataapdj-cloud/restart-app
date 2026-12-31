@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ReClaim" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#10B981</item>
+        <item name="colorOnPrimary">#07080A</item>
+        <item name="android:windowBackground">#07080A</item>
+        <item name="android:statusBarColor">#07080A</item>
+        <item name="android:navigationBarColor">#07080A</item>
+    </style>
+</resources>

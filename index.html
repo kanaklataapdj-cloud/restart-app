@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReStart for Windows — Reclaim Your Focus. Own Your Future.</title>
+  <meta name="description" content="100% free focus & distraction-blocking app built for Windows PC students. Block social media, Reels, Shorts, apps & games while keeping study channels open." />
+  <meta name="theme-color" content="#3730a3" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <script>
+    // If launched from an installed Home Screen / Desktop app icon, skip ads & go straight to Login/App!
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+      location.replace("./app.html");
+    }
+    if (/android/i.test(navigator.userAgent)) {
+      document.documentElement.classList.add("os-android");
+    } else {
+      document.documentElement.classList.add("os-windows");
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fast Local Student Sign-In Gate (Zero Lag, Saved Privately on Your PC) -->
+  <div class="auth-gate" id="authGate" hidden aria-label="Student Sign In">
+    <div class="auth-bg-glow" aria-hidden="true"></div>
+    <div class="auth-card">
+      <div class="auth-left">
+        <div class="brand auth-brand">
+          <img class="brand-logo-img" src="icons/icon-192.png" alt="ReStart Logo" />
+          <span class="brand-text">Re<span>Start</span></span>
+          <span class="brand-pill">WINDOWS</span>
+        </div>
+
+        <span class="free-chip">100% FREE TO USE</span>
+        <h2>ReStart your time. Own your future.</h2>
+        <p>A calm, fast focus blocker built specifically for Windows PC. Mindful pause, growing focus tree, zero Reels, zero Shorts, zero games.</p>
+
+        <ul class="auth-perks">
+          <li>✓ All Premium Features Included Free</li>
+          <li>✓ Zero Ads • Instant Offline Speed</li>
+          <li>✓ Saved Privately on Your PC</li>
+        </ul>
+
+        <div class="auth-founder"><strong>100% Free</strong> • Built by a Student, For Students</div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="signup">Create Free Account</button>
+          <button type="button" class="auth-tab" data-auth-tab="login">Sign In</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <div class="form-group" id="authNameGroup">
+            <label class="field-label" for="authName">Full Name</label>
+            <input type="text" id="authName" class="input" placeholder="e.g., Rahul Sharma" maxlength="40" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="authEmail">Email or Student ID</label>
+            <input type="text" id="authEmail" class="input" placeholder="student@example.com" required maxlength="60" />
+          </div>
+          <div class="form-group" id="authClassGroup">
+            <label class="field-label" for="authClass">Your Class / Exam Goal</label>
+            <select id="authClass" class="input">
+      <option value="High School">High School</option>
+              <option value="Senior Secondary">Senior Secondary</option>
+              <option value="Competitive Exam Prep">Competitive Exam Prep</option>
+              <option value="University / College">University / College</option>
+              <option value="Self-Learner">Self-Learner</option>
+            </select>
+          </div>
+          <p class="auth-note">Private Local Account — stored only on your device, no spam or slow servers.</p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="authSubmitBtn">Create Free Account →</button>
+        </form>
+
+        <button type="button" class="btn btn-ghost btn-block guest-btn" id="guestContinueBtn">Continue as Guest (Instant Preview)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Free Announcement Bar -->
+  <div class="top-banner">
+    <span><strong>RESTART</strong> • Direct 1-Click Install • ₹0 Monthly Fee • Zero Ads</span>
+  </div>
+
+  <!-- Top App Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="ReStart Home">
+        <img class="brand-logo-img" src="icons/icon-192.png" alt="ReStart Logo" />
+        <span class="brand-text">Re<span>Start</span></span>
+        <span class="brand-pill">FREE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#studio" data-open-tab="timer">Focus Timer</a>
+        <a href="#studio" data-open-tab="missions">Tasks &amp; Audio</a>
+        <a href="#studio" data-open-tab="guard">Site Guard</a>
+        <a href="#studio" data-open-tab="analytics">Ranks</a>
+        <a href="#how-free">How ₹50 Rule Works</a>
+        <a href="#founder">Founder</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="user-chip" id="userChipBtn" type="button" title="Switch account or sign in">
+          <span class="user-dot" id="userAvatarDot">S</span>
+          <span id="userNameLabel">Sign In</span>
+        </button>
+        <a class="btn btn-outline btn-sm" id="installAppBtn" href="download.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12M7 10l5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span>Download</span>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#studio" data-open-tab="timer">Focus Timer</a>
+      <a href="#studio" data-open-tab="missions">Tasks &amp; Audio</a>
+      <a href="#studio" data-open-tab="guard">Site Guard</a>
+      <a href="#studio" data-open-tab="analytics">Ranks &amp; Badges</a>
+      <a href="#how-free">How ₹50 Rule Works</a>
+      <a href="#founder">Founder</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="free-chip"><span class="live-dot"></span>Windows 10/11 &amp; Android</span>
+            <span class="eyebrow-founder">Made by a student, for students</span>
+          </div>
+          <h1>
+            Destroy distractions.<br />
+            <em>Own your hours.</em>
+          </h1>
+          <p class="hero-sub">
+            <strong>ReStart</strong> is a strict Windows desktop blocker engineered to kill Instagram, Reels, Shorts, Discord, and PC games during study hours — while leaving NCERT and study channels untouched. <strong>₹0 monthly fee.</strong>
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="download.html?os=windows" class="btn btn-primary btn-lg" id="installHeroBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12M7 10l5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              Install on Windows
+            </a>
+            <a href="download.html?os=android" class="btn btn-primary btn-lg" id="installAndroidBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              Install on Android
+            </a>
+            <a href="app.html" class="btn btn-outline btn-lg">Open App / Login</a>
+            <button type="button" class="btn btn-ghost btn-lg" id="shareAppBtn">Share</button>
+          </div>
+
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>100% free forever</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>No ads or trackers</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Runs offline</span>
+          </div>
+        </div>
+
+        <!-- Living Interactive Windows App Preview -->
+        <div class="hero-visual">
+          <div class="live-window" id="heroLiveWindow">
+            <div class="win-bar">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="win-mode-tabs" role="tablist" aria-label="Preview modes">
+                <button type="button" class="win-tab active" data-win-tab="focus">Focusing</button>
+                <button type="button" class="win-tab" data-win-tab="blocked">Shield</button>
+                <button type="button" class="win-tab" data-win-tab="breathe">Breathe</button>
+              </div>
+            </div>
+
+            <div class="win-body">
+              <!-- Scene 1: Live Focus Session -->
+              <div class="win-scene active" id="win-scene-focus">
+                <div class="focus-top-flex">
+                  <div class="hero-ring-wrap">
+                    <svg class="hero-ring-svg" viewBox="0 0 132 132" aria-hidden="true">
+                      <circle class="hero-ring-track" cx="66" cy="66" r="56"></circle>
+                      <circle class="hero-ring-fill" id="heroRingFill" cx="66" cy="66" r="56"></circle>
+                    </svg>
+                    <div class="hero-ring-center">
+                      <span class="ring-caption">Left</span>
+                      <div class="preview-clock tabular" id="heroTimer">02:14:38</div>
+                    </div>
+                  </div>
+                  <div class="focus-info">
+                    <h3>Physics — Laws of Motion</h3>
+                    <p>Evening study session active. Apps &amp; distraction tabs guarded automatically.</p>
+                    <span class="tree-live-pill">
+                      <svg class="tree-sway" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22v-9"/><path d="M12 13C7 13 5 9 5 6c3 0 7 2 7 7z"/><path d="M12 10c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg>
+                      <span id="heroTreeStage">Seed · Level 1</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="win-chips-grid">
+                  <div>
+                    <span class="mini-label">Blocked while studying</span>
+                    <div class="mini-chips">
+                      <span class="mini-chip chip-red">Instagram &amp; Reels</span>
+                      <span class="mini-chip chip-red">WhatsApp Web</span>
+                      <span class="mini-chip chip-red">YT Shorts</span>
+                      <span class="mini-chip chip-red">PC Games</span>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="mini-label">Kept open for learning</span>
+                    <div class="mini-chips">
+                      <span class="mini-chip chip-green">NCERT</span>
+                      <span class="mini-chip chip-green">Physics Wallah</span>
+                      <span class="mini-chip chip-green">Khan Academy</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scene 2: Live Distraction Shield -->
+              <div class="win-scene" id="win-scene-blocked">
+                <div class="blocked-alert-demo">
+                  <span class="badge-red">Distraction Intercepted</span>
+                  <h4>Instagram.exe was closed gently</h4>
+                  <p>You still have focus time left. Come back to your desk — your future self will thank you.</p>
+                </div>
+                <div class="alert-log">
+                  <div class="alert-log-item"><span><strong>youtube.com/shorts</strong> blocked in Chrome</span><span class="text-green">Just now</span></div>
+                  <div class="alert-log-item"><span><strong>Discord.exe</strong> closed during study lock</span><span class="muted">12m ago</span></div>
+                  <div class="alert-log-item"><span><strong>Urges resisted today</strong></span><strong id="heroUrgesCount" class="tabular">0</strong></div>
+                </div>
+              </div>
+
+              <!-- Scene 3: Calm Breathe -->
+              <div class="win-scene" id="win-scene-breathe">
+                <div class="mini-breathe-wrap">
+                  <div class="mini-breathe-orb">Breathe</div>
+                  <h4>Beat the urge in 10 seconds</h4>
+                  <p style="font-size:0.86rem;margin-top:0.35rem">When you reach for Reels out of boredom, ReStart gives you a quiet breath before you lose an hour.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="win-footer">
+              <span>Live interactive preview — click tabs above</span>
+              <a href="#studio" data-open-tab="timer">Open studio →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Living Marquee -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i></i>Blocks Instagram &amp; Reels</span>
+        <span><i></i>Blocks YouTube Shorts</span>
+        <span><i></i>Closes Discord &amp; Games</span>
+        <span><i></i>Keeps NCERT &amp; Study Channels Open</span>
+        <span><i></i>Mindful 10s Breathing Pause</span>
+        <span><i></i>Encrypted Local Account Login</span>
+        <span><i></i>Zero Ads • 100% Free</span>
+        <span><i></i>Blocks Instagram &amp; Reels</span>
+        <span><i></i>Blocks YouTube Shorts</span>
+        <span><i></i>Closes Discord &amp; Games</span>
+        <span><i></i>Keeps NCERT &amp; Study Channels Open</span>
+        <span><i></i>Mindful 10s Breathing Pause</span>
+        <span><i></i>Encrypted Local Account Login</span>
+        <span><i></i>Zero Ads • 100% Free</span>
+      </div>
+    </div>
+
+    <!-- Bento Product Capabilities (Commercial Landing Showcase) -->
+    <section class="section reveal" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Engineered for Windows &amp; Android</span>
+          <h2>Quietly built to hold the line.</h2>
+          <p>Tightly integrated protection across desktop, mobile, and browser — removing temptation before it breaks your focus.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <span class="bento-kicker">01 · Windows &amp; Android App Guard</span>
+            <h3>Closes distracting apps and games the moment they launch.</h3>
+            <p>On Windows, ReStart monitors active processes and closes Instagram, WhatsApp Desktop, Discord, Telegram, Steam, Epic Games, Roblox, and Valorant. On Android, the native Kotlin Accessibility Service blocks Instagram, WhatsApp, Snapchat, Discord, BGMI, and Free Fire — while keeping educational apps and Chrome open.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-kicker">02 · ₹50 Early-Exit Rule</span>
+            <h3>Compulsory exit fee.</h3>
+            <p>Finishing your session is always ₹0. Leaving before 00:00 requires the compulsory ₹50 ReStart app exit fee and resets your living Focus Tree back to a small plant.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-kicker">03 · Chrome Extension</span>
+            <h3>Stops browser workarounds.</h3>
+            <p>Even if you open Instagram, WhatsApp Web, YouTube Shorts, or browser games inside Google Chrome, ReStart redirects them while keeping NCERT, Physics Wallah, and study links open.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <span class="bento-kicker">04 · Living Tree, AI Coach &amp; ₹0 Subscription</span>
+            <h3>Your focus grows a living tree — guided by AI.</h3>
+            <p>Every completed hour evolves your tree from seed to canopy and grants 1 break pass (3 hours = 3 break passes). Break the streak and it returns to a small plant. Includes Lo-Fi study chords, Alpha 40Hz audio, custom MP3 playback, and comeback reminders — ₹0 monthly fee.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Evening Flow (Human-Crafted Signature Section!) -->
+    <section class="section reveal" id="why-reclaim">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">A real evening, transformed</span>
+          <h2>Toggle your night and see the difference.</h2>
+          <p>Switch between a typical distracted evening on Windows and a calm evening guarded by ReStart.</p>
+        </div>
+
+        <div class="flow-controls" role="group" aria-label="Evening flow toggle">
+          <button type="button" class="flow-toggle active-on" id="flowOnBtn">With ReStart</button>
+          <button type="button" class="flow-toggle" id="flowOffBtn">Without ReStart</button>
+        </div>
+
+        <div class="timeline-track" id="timelineTrack"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Studio (App Workspace) -->
+    <section class="section section-alt" id="studio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">ALL PREMIUM FEATURES • FREE</span>
+          <h2>Your Daily Study Command Center</h2>
+          <p>Start a focus lock, complete daily tasks for XP, turn on relaxing focus audio, and block distraction sites in Chrome.</p>
+        </div>
+
+        <div class="studio-shell">
+          <!-- Pro App HUD -->
+          <div class="pro-hud">
+            <div class="hud-xp">
+              <div class="hud-xp-top">
+                <span class="tree-mini" id="treeEmoji" title="Your growing Focus Tree">🌱</span>
+                <span class="rank-pill" id="xpLevelLabel">LVL 1</span>
+                <strong id="xpRankLabel">Seed of Discipline</strong>
+                <span class="hud-xp-num" id="xpText">0 / 500 XP</span>
+              </div>
+              <div class="hud-xp-bar"><span id="xpBarFill"></span></div>
+            </div>
+
+            <div class="hud-exam">
+              <span class="hud-label" id="examLabel">TARGET EXAM</span>
+              <div class="hud-exam-row">
+                <strong id="examCountdown">--d --h --m</strong>
+                <button type="button" class="mini-edit-btn" id="editExamBtn">Edit</button>
+              </div>
+            </div>
+
+            <div class="hud-quote">
+              <p id="quoteText">"One focused hour today saves three panicked hours before the exam."</p>
+              <div class="hud-btn-group">
+                <button type="button" class="breathe-pill-btn" id="breatheBtn">🧘 Breathe</button>
+                <button type="button" class="mini-edit-btn" id="nextQuoteBtn">Next →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-tabs" role="tablist" aria-label="LockIn Pro tools">
+            <button class="studio-tab active" role="tab" aria-selected="true" aria-controls="panel-timer" data-tab="timer" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Focus Lock Timer
+            </button>
+            <button class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-missions" data-tab="missions" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Study Tasks &amp; Audio
+            </button>
+            <button class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-guard" data-tab="guard" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>
+              Study Site Guard
+            </button>
+            <button class="studio-tab" role="tab" aria-selected="false" aria-controls="panel-analytics" data-tab="analytics" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              Ranks &amp; Report
+            </button>
+          </div>
+
+          <!-- TAB 1: Focus Lock Timer -->
+          <div class="studio-panel active" id="panel-timer" role="tabpanel">
+            <div id="timerSetup" class="timer-setup-grid">
+              <div class="setup-main">
+                <div class="form-group">
+                  <label class="field-label">Quick Focus Modes (1-Click)</label>
+                  <div class="focus-modes-row" role="group" aria-label="1-Click Focus Modes">
+                    <button type="button" class="focus-mode-chip" data-fmode-title="Quick Sprint" data-fmode-mins="25" data-fmode-style="free">⚡ <span>Quick Sprint</span><small>25 min</small></button>
+                    <button type="button" class="focus-mode-chip" data-fmode-title="Night Grinder" data-fmode-mins="60" data-fmode-style="free">🔥 <span>Night Grinder</span><small>1 hr</small></button>
+                    <button type="button" class="focus-mode-chip" data-fmode-title="Exam Beast" data-fmode-mins="120" data-fmode-style="free">📚 <span>Exam Beast</span><small>2 hrs</small></button>
+                    <button type="button" class="focus-mode-chip" data-fmode-title="Zero Mercy Mode" data-fmode-mins="240" data-fmode-style="strict">🛡️ <span>Zero Mercy</span><small>4 hrs Strict</small></button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="sessionTitle">1. What are you studying &amp; for how long?</label>
+                  <input type="text" id="sessionTitle" class="input" placeholder="e.g., Physics Ch. 4 — Laws of Motion" maxlength="60" value="Deep Study Session" />
+                  <div class="preset-row" role="group" aria-label="Duration presets">
+                    <button type="button" class="preset-btn active" data-minutes="60">1 hr</button>
+                    <button type="button" class="preset-btn" data-minutes="120">2 hrs</button>
+                    <button type="button" class="preset-btn" data-minutes="180">3 hrs</button>
+                    <button type="button" class="preset-btn" data-minutes="240">4 hrs</button>
+                    <button type="button" class="preset-btn" data-minutes="360">6 hrs</button>
+                  </div>
+                  <div class="custom-duration">
+                    <label class="small-input-wrap"><span>Hours</span><input type="number" id="customHours" class="input" min="0" max="24" value="1" /></label>
+                    <label class="small-input-wrap"><span>Minutes</span><input type="number" id="customMinutes" class="input" min="0" max="59" value="0" /></label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label">2. Choose How Strict Your Lock Should Be</label>
+                  <div class="mode-cards">
+                    <label class="mode-card selected" data-mode-card="strict" style="grid-column:span 2">
+                      <input type="radio" name="lockMode" value="strict" checked />
+                      <div class="mode-card-body">
+                        <div class="mode-card-top">
+                          <strong>Compulsory ₹50 Early-Exit Lock</strong>
+                          <span class="badge-amber">₹50 EARLY EXIT</span>
+                        </div>
+                        <p>Free if you finish on time (₹0) + 1 break pass per hour. Leaving before 00:00 requires the compulsory ₹50 fee and resets your tree to a small plant.</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label">3. Block All Distractions (Social Media &amp; Games)</label>
+                  <div class="chip-toggle-grid" id="blockedSitesGrid"></div>
+                  <div class="inline-add">
+                    <input type="text" id="customBlockInput" class="input" placeholder="Add website or game to block (e.g., chess.com, twitch.tv)" />
+                    <button type="button" class="btn btn-outline btn-sm" id="addBlockBtn">Add</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label">4. Always Allow These Study Sites &amp; Channels</label>
+                  <div class="chip-toggle-grid" id="whitelistGrid"></div>
+                  <div class="inline-add">
+                    <input type="text" id="customAllowInput" class="input" placeholder="Add study site (e.g., coursera.org, mit.edu)" />
+                    <button type="button" class="btn btn-outline btn-sm" id="addAllowBtn">Add</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="setup-summary">
+                <div class="summary-card">
+                  <span class="free-chip">₹0 TO START • FREE</span>
+                  <h3>Ready to Focus?</h3>
+                  <ul class="summary-list">
+                    <li><span>Duration</span><strong id="sumDuration">1 hr</strong></li>
+                    <li><span>Earned Breaks</span><strong id="sumBreaks" class="text-green">1 × 10 min break</strong></li>
+                    <li><span>Monthly Fee</span><strong class="text-green">₹0 (Free Forever)</strong></li>
+                    <li><span>XP Reward</span><strong id="sumXP">+650 XP</strong></li>
+                    <li><span>Early Exit</span><strong id="sumMode">₹50 App Unlock</strong></li>
+                    <li><span>Blocked</span><strong id="sumBlocked">8 rules</strong></li>
+                  </ul>
+
+                  <div class="form-group">
+                    <label class="field-label" for="pledgeInput">Type to confirm: <code class="pledge-phrase">I will study now</code></label>
+                    <input type="text" id="pledgeInput" class="input" placeholder="I will study now" autocomplete="off" />
+                  </div>
+
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="startLockBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="18" height="18"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    Start Study Lock (Free)
+                  </button>
+                  <p class="demo-disclaimer">
+                    Works offline with zero lag. Real Chrome site blocking runs via the included <code>chrome-extension/</code> (v1.2.0).
+                  </p>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Active Lock Screen -->
+            <div id="timerActive" class="timer-active" hidden>
+              <div class="active-banner">
+                <span class="status-pill status-locked" id="activeModeBadge">STUDY LOCK ACTIVE</span>
+                <span id="activeSessionName" class="active-session-name">Deep Study Session</span>
+                <span id="activeEndTime" class="active-end-time">Ends at --:--</span>
+              </div>
+
+              <div class="active-core">
+                <div class="ring-wrap">
+                  <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="activeRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#818cf8" />
+                        <stop offset="100%" stop-color="#22d3ee" />
+                      </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+                    <circle class="ring-fill" id="activeProgressRing" cx="110" cy="110" r="96"></circle>
+                  </svg>
+                  <div class="ring-center">
+                    <span class="ring-label">FOCUS TIME LEFT</span>
+                    <div class="active-clock" id="activeClock">01:00:00</div>
+                    <span class="ring-pct" id="activeProgressText">0% done</span>
+                  </div>
+                </div>
+
+                <div class="active-side">
+                  <div class="active-rule-box">
+                    <span class="mini-label blocked-label">ACTIVELY BLOCKED</span>
+                    <div class="mini-chips" id="activeBlockedChips"></div>
+                  </div>
+                  <div class="active-rule-box">
+                    <span class="mini-label allowed-label">STUDY CHANNELS &amp; SITES OPEN</span>
+                    <div class="mini-chips" id="activeAllowedChips"></div>
+                  </div>
+                  <button type="button" class="btn btn-danger-outline btn-block" id="attemptExitBtn">Stop Timer Early</button>
+                  <p class="active-hint" id="activeHint">Even if you refresh this page, your study timer keeps running!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Study Tasks & Audio -->
+          <div class="studio-panel" id="panel-missions" role="tabpanel" hidden>
+            <div class="missions-grid">
+              <div class="pro-subcard">
+                <div class="subcard-head">
+                  <div>
+                    <h3>Daily Study Tasks</h3>
+                    <p class="muted">Finish a task to earn <strong>+50 XP</strong> instantly.</p>
+                  </div>
+                  <span class="status-pill status-live" id="missionProgressPill">0 / 0 DONE</span>
+                </div>
+
+                <div class="mission-progress-bar"><span id="missionProgressFill"></span></div>
+
+                <form id="missionForm" class="mission-form">
+                  <input type="text" id="missionInput" class="input" placeholder="e.g., Complete Maths Exercise 3.2..." maxlength="80" required />
+                  <select id="missionSubject" class="input select-subject" aria-label="Subject">
+                    <option value="Physics">Physics</option>
+                    <option value="Maths">Maths</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Biology">Biology</option>
+                    <option value="English">English</option>
+                    <option value="Coding">Coding</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </form>
+                <ul class="mission-list" id="missionList"></ul>
+              </div>
+
+              <div class="pro-subcard">
+                <div class="subcard-head">
+                  <div>
+                    <h3>Relaxing Focus Sounds</h3>
+                    <p class="muted">100% free &amp; offline — zero ads, zero lag.</p>
+                  </div>
+                  <span class="status-pill status-ready" id="audioStatusPill">STOPPED</span>
+                </div>
+
+                <div class="visualizer" id="audioVisualizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="sound-grid" role="group" aria-label="Ambient focus sound modes">
+                  <button type="button" class="sound-card active" data-sound="off"><strong>Silent</strong><span>Off</span></button>
+                  <button type="button" class="sound-card" data-sound="rain"><strong>Soft Rain</strong><span>Calm Focus</span></button>
+                  <button type="button" class="sound-card" data-sound="brown"><strong>Brown Noise</strong><span>Deep Study</span></button>
+                  <button type="button" class="sound-card" data-sound="drone"><strong>Zen Drone</strong><span>Flow State</span></button>
+                  <button type="button" class="sound-card" data-sound="ocean"><strong>Ocean Waves</strong><span>Smooth Rhythm</span></button>
+                </div>
+
+                <label class="volume-row">
+                  <span>Volume</span>
+                  <input type="range" id="soundVolume" min="0" max="100" value="45" />
+                  <strong id="volumeLabel">45%</strong>
+                </label>
+                <p class="audio-tip">Tip: Headphones + <strong>Soft Rain</strong> helps block house noise while studying.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Study Site Guard -->
+          <div class="studio-panel" id="panel-guard" role="tabpanel" hidden>
+            <div class="guard-intro">
+              <div>
+                <h3>Study-Only Website Checker</h3>
+                <p>Type any website to test whether LockIn blocks it (all social media, Reels, Shorts, games) or keeps it open for studying.</p>
+              </div>
+              <label class="switch-row">
+                <input type="checkbox" id="guardStrictYouTube" checked />
+                <span class="switch-track"></span>
+                <span>Allow only YouTube study videos</span>
+              </label>
+            </div>
+
+            <form class="guard-bar" id="guardForm">
+              <div class="chrome-bar-prefix" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span>guard</span>
+              </div>
+              <input type="text" id="guardUrlInput" class="guard-input" placeholder="Test any link (e.g., instagram.com, poki.com, ncert.nic.in)" autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Check</button>
+            </form>
+
+            <div class="guard-samples">
+              <span class="muted">Try:</span>
+              <button type="button" class="sample-chip" data-url="https://instagram.com/reels">instagram.com/reels</button>
+              <button type="button" class="sample-chip" data-url="https://web.whatsapp.com">web.whatsapp.com</button>
+              <button type="button" class="sample-chip" data-url="https://poki.com">poki.com (Games)</button>
+              <button type="button" class="sample-chip" data-url="https://youtube.com/shorts/abc123">youtube.com/shorts</button>
+              <button type="button" class="sample-chip" data-url="https://youtube.com/watch?v=physics-newton-laws">YouTube Physics Lecture</button>
+              <button type="button" class="sample-chip" data-url="https://pw.live">pw.live</button>
+              <button type="button" class="sample-chip" data-url="https://ncert.nic.in">ncert.nic.in</button>
+              <button type="button" class="sample-chip" data-url="https://khanacademy.org">khanacademy.org</button>
+            </div>
+
+            <div class="guard-result" id="guardResult">
+              <div class="guard-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="42" height="42"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                <h4>Ready to check any website</h4>
+                <p>Click a sample button above or type any URL.</p>
+              </div>
+            </div>
+
+            <div class="guard-footer-stats">
+              <div><strong id="guardBlockedCount">0</strong> <span>Blocked</span></div>
+              <div><strong id="guardAllowedCount">0</strong> <span>Study Sites Allowed</span></div>
+              <div class="guard-note">Live Chrome blocking runs inside <code>chrome-extension/</code> (v1.2.0 — blocks social media &amp; browser games!).</div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Ranks, Badges & Report -->
+          <div class="studio-panel" id="panel-analytics" role="tabpanel" hidden>
+            <div class="analytics-stats">
+              <div class="stat-box"><span class="stat-label">Total Study Time</span><strong class="stat-value" id="statTotalTime">0 min</strong></div>
+              <div class="stat-box"><span class="stat-label">Urges Resisted</span><strong class="stat-value" id="statUrges">0</strong></div>
+              <div class="stat-box"><span class="stat-label">Total XP</span><strong class="stat-value" id="statTotalXP">0 XP</strong></div>
+              <div class="stat-box"><span class="stat-label">Sessions Finished</span><strong class="stat-value" id="statCompleted">0</strong></div>
+            </div>
+            <span id="statPenalty" hidden>0</span>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div><h3>Achievement Badges</h3><p class="muted">Keep studying to unlock every badge!</p></div>
+                <span class="status-pill status-ready" id="badgesCountPill">0 / 6 UNLOCKED</span>
+              </div>
+              <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <div><h3>Weekly Study Chart</h3><p class="muted">Your daily study minutes over the last 7 days.</p></div>
+                <div class="chart-actions">
+                  <button type="button" class="btn btn-outline btn-sm" id="exportReportBtn">Download Parent Report</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">Reset</button>
+                </div>
+              </div>
+              <div id="weeklyChart" class="weekly-chart" aria-label="Weekly study minutes chart"></div>
+            </div>
+
+            <div class="history-card">
+              <h3>Recent Study History</h3>
+              <div class="table-wrap">
+                <table class="history-table">
+                  <thead><tr><th>Date</th><th>Session</th><th>Time</th><th>Mode</th><th>Result</th></tr></thead>
+                  <tbody id="historyTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Easy English Explanation: ₹0 Monthly + Compulsory ₹50 Early Exit -->
+    <section class="section" id="how-free">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">SIMPLE &amp; HONEST</span>
+          <h2>100% Free to Use. No Confusing Rules.</h2>
+          <p>We keep everything simple so students and parents immediately understand how ReStart works.</p>
+        </div>
+
+        <div class="clarity-grid">
+          <article class="clarity-card highlight">
+            <span class="status-pill status-live">ALWAYS ₹0</span>
+            <h3>Normal Studying is 100% Free</h3>
+            <p>Every feature — Focus Timer, Study Tasks, Focus Audio, Chrome Blocker, XP Ranks, and Parent Reports — is <strong>completely free forever</strong>. No monthly fees, no hidden plans, no ads.</p>
+          </article>
+
+          <article class="clarity-card">
+            <span class="badge-amber">COMPULSORY IF EARLY</span>
+            <h3>What happens if you quit early?</h3>
+            <p>Finish your timer and pay <strong>₹0</strong>. To leave before time reaches zero, the <strong>₹50 early-exit fee is compulsory</strong> and your Focus Tree returns to a small plant.</p>
+          </article>
+
+          <article class="clarity-card">
+            <span class="status-pill status-ready">WHAT GETS BLOCKED</span>
+            <h3>Social Media &amp; Games vs. Study Sites</h3>
+            <p>In Google Chrome, our extension blocks <strong>all social media, Reels, Shorts, and browser games</strong> while keeping <strong>study channels &amp; websites open</strong>. Installed PC/phone apps and native games require our planned Phase 2 Windows/Android app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why We Built ReStart (Anonymous Student Story) -->
+    <section class="section section-alt" id="founder">
+      <div class="container">
+        <div class="founder-card">
+          <div class="founder-left">
+            <div class="founder-avatar"><img src="icons/icon-192.png" alt="ReStart Emblem" /></div>
+            <span class="founder-pill">STUDENT-BUILT</span>
+            <h3>Why ReStart Exists</h3>
+            <p class="founder-role">Founder identity kept private for now</p>
+            <span class="free-chip">100% Free Mission</span>
+          </div>
+          <div class="founder-right">
+            <p class="founder-quote">
+              "On Windows PC, students get pulled away by Instagram Web, YouTube Shorts, Discord, and games every single evening. I'm a student too — I built ReStart from the ground up as a calm, dependable desktop blocker with zero monthly fees and real accountability when you choose to lock in."
+            </p>
+            <div class="founder-pillars">
+              <div class="pillar"><strong>Download First, Login Inside</strong><span>Explore the site freely. Create your private encrypted student account inside the Windows app.</span></div>
+              <div class="pillar"><strong>Built for Real Speed</strong><span>Native Windows app and Chrome Guard with zero lag, zero ads, and offline reliability.</span></div>
+              <div class="pillar"><strong>Zero Subscription</strong><span>Free to study every day. The compulsory ₹50 rule only applies if you exit an active timer early.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="brand">
+          <img class="brand-logo-img" src="icons/icon-192.png" alt="ReStart Logo" />
+          <span class="brand-text">Re<span>Start</span></span>
+          <span class="brand-pill">FREE</span>
+        </a>
+        <p class="footer-copy">ReStart for Windows • Built by a Student, For Students • 100% free to use.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#studio" data-open-tab="timer">Focus Timer</a>
+        <a href="#studio" data-open-tab="missions">Tasks &amp; Audio</a>
+        <a href="#studio" data-open-tab="guard">Site Guard</a>
+        <a href="#how-free">₹50 Rule Explained</a>
+        <a href="#founder">Founder</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ReStart • ₹0 Monthly Fee for Windows &amp; Android.</span>
+    </div>
+  </footer>
+
+  <!-- Early Exit Modal (Easy English + Safe Test Mode) -->
+  <div class="modal-overlay" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge-amber">STOP EARLY?</span>
+          <h3 id="exitModalTitle">Wait — don't break your focus!</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeExitModalTop" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="modal-lead">You still have <strong id="modalTimeLeft">00:00:00</strong> left. Finishing your timer is <strong>₹0 (free)</strong>. Exiting early requires the compulsory ₹50 fee and resets your tree.</p>
+
+      <div class="modal-panel active" id="modal-panel-upi">
+        <div class="upi-box">
+          <div class="qr-mock" aria-label="Test QR preview">
+            <svg viewBox="0 0 120 120" width="108" height="108">
+              <rect width="120" height="120" rx="8" fill="#ffffff"/>
+              <rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+              <rect x="19" y="19" width="12" height="12" fill="#0f172a"/>
+              <rect x="80" y="10" width="30" height="30" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+              <rect x="89" y="19" width="12" height="12" fill="#0f172a"/>
+              <rect x="10" y="80" width="30" height="30" rx="4" fill="none" stroke="#0f172a" stroke-width="5"/>
+              <rect x="19" y="89" width="12" height="12" fill="#0f172a"/>
+              <rect x="48" y="14" width="8" height="8" fill="#0f172a"/>
+              <rect x="60" y="14" width="8" height="8" fill="#0f172a"/>
+              <rect x="54" y="46" width="14" height="14" rx="2" fill="#1b6b4f"/>
+              <rect x="14" y="52" width="12" height="8" fill="#0f172a"/>
+              <rect x="78" y="48" width="12" height="8" fill="#0f172a"/>
+              <rect x="96" y="56" width="12" height="12" fill="#0f172a"/>
+              <rect x="48" y="72" width="8" height="12" fill="#0f172a"/>
+              <rect x="62" y="76" width="14" height="8" fill="#0f172a"/>
+              <rect x="84" y="78" width="22" height="8" fill="#0f172a"/>
+              <rect x="50" y="94" width="16" height="12" fill="#0f172a"/>
+            </svg>
+            <span class="qr-demo-tag">TEST MODE</span>
+          </div>
+          <div class="upi-details">
+            <div class="upi-amount">₹50.00</div>
+            <p class="upi-id" style="margin-bottom:0.35rem">Payable to: <strong>ReStart App — Early Exit Fee</strong></p>
+            <p class="upi-warning"><strong>Streak Protection:</strong> Finish your timer to pay ₹0 and grow your tree. Early exit requires ₹50 and resets your tree to a small plant.</p>
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="demoPayAck" />
+          <span>I understand exiting early requires ₹50 and resets my Focus Tree to a small plant.</span>
+        </label>
+        <button type="button" class="btn btn-danger btn-block" id="confirmDemoPayBtn" disabled>Exit Early (Compulsory ₹50)</button>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block modal-back-btn" id="closeExitModal">Keep Studying (₹0 Free)</button>
+    </div>
+  </div>
+
+  <!-- Target Exam Modal -->
+  <div class="modal-overlay" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><span class="section-tag">GOAL SETTINGS</span><h3 id="examModalTitle">Set Your Target Exam</h3></div>
+        <button type="button" class="icon-btn" id="closeExamModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="examForm">
+        <div class="form-group"><label class="field-label" for="inputExamName">Exam Name</label><input type="text" id="inputExamName" class="input" maxlength="32" placeholder="e.g., Final Exams / Entrance Prep" required /></div>
+        <div class="form-group"><label class="field-label" for="inputExamDate">Exam Date</label><input type="date" id="inputExamDate" class="input" required /></div>
+        <button type="submit" class="btn btn-primary btn-block">Save Exam Goal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Install PC App Modal -->
+  <div class="modal-overlay" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><span class="status-pill status-live">100% FREE PC APP</span><h3 id="installModalTitle">Install ReStart on Windows</h3></div>
+        <button type="button" class="icon-btn" id="closeInstallModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="install-steps-box">
+        <div class="install-option">
+          <strong>1. Launch Native Windows App (Includes Account &amp; Password Login)</strong>
+          <p>Press <code>Win + R</code>, paste <code>C:\Users\It World\.gemini\antigravity\scratch\lockin-focus\Launch-ReClaim-Native.bat</code>, and press Enter!</p>
+        </div>
+        <div class="install-option">
+          <strong>2. Build Shareable <code>ReStart.exe</code> for Everyone</strong>
+          <p>Run <code>Build-ReClaim-EXE.bat</code> to compile one standalone Windows file (<code>dist\ReStart.exe</code>) ready for public download.</p>
+        </div>
+        <div class="install-option">
+          <strong>3. Install Web App to Desktop &amp; Taskbar</strong>
+          <p>Run <code>Install-PWA-Server.bat</code>, then click Chrome's <strong>Install</strong> icon on the right side of the address bar!</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="closeInstallModalBtn">Got It!</button>
+    </div>
+  </div>
+
+  <!-- Mindful Pause & Breathe Modal -->
+  <div class="modal-overlay" id="breatheModal" role="dialog" aria-modal="true" aria-labelledby="breatheTitle" hidden>
+    <div class="modal-card modal-center">
+      <span class="status-pill status-live">MINDFUL PAUSE • +25 XP</span>
+      <h3 id="breatheTitle" style="margin-top:0.55rem">Pause &amp; Take a Breath</h3>
+      <p class="modal-lead">Felt the urge to open Reels or a game? Take 10 calm seconds — beat the habit.</p>
+      <div class="breath-circle" id="breathCircle">
+        <span id="breathCue">Breathe In...</span>
+        <strong id="breathTimer">10</strong>
+      </div>
+      <p class="muted" style="margin-bottom:0.65rem">Why did you feel like scrolling?</p>
+      <div class="urge-reasons">
+        <button type="button" class="sample-chip urge-btn" data-urge="Bored">😴 Bored</button>
+        <button type="button" class="sample-chip urge-btn" data-urge="Tired">🔋 Tired</button>
+        <button type="button" class="sample-chip urge-btn" data-urge="Stressed">😰 Stressed</button>
+        <button type="button" class="sample-chip urge-btn" data-urge="Just Habit">🔁 Just Habit</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="claimUrgeBtn" style="margin-top:1rem">I Beat the Urge! (+25 XP)</button>
+      <button type="button" class="btn btn-ghost btn-block" id="closeBreatheModal" style="margin-top:0.35rem">Close</button>
+    </div>
+  </div>
+
+  <!-- Completion Modal -->
+  <div class="modal-overlay" id="completeModal" role="dialog" aria-modal="true" aria-labelledby="completeTitle" hidden>
+    <div class="modal-card modal-center">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="32" height="32"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3 id="completeTitle">Reward Unlocked — Session Complete</h3>
+      <p id="completeSummary" class="modal-lead">You stayed focused, earned XP, and unlocked your 10-minute reward break — ₹0 free!</p>
+      <div class="reward-break-box" id="rewardBreakBox">
+        <span class="status-pill status-live">REWARD BREAK EARNED</span>
+        <strong id="rewardBreakCount" style="display:block;font-size:1.35rem;margin:0.45rem 0 0.25rem">10:00 Break</strong>
+        <span class="muted" id="rewardBreakMeta">10-minute recharge break after every 1 hour of study.</span>
+        <button type="button" class="btn btn-outline btn-sm" id="startBreakBtn" style="margin-top:0.75rem">Start 10-Min Reward Break</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="closeCompleteModal" style="margin-top:0.9rem">Start Next Study Block</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "ReStart — Student Focus App",
+  "short_name": "ReStart",
+  "description": "Fast, distraction-free student focus app with encrypted login, smart 1 hr + 10 min break rewards, tasks, offline focus sounds, and XP progression.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

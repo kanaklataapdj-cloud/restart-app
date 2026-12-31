@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReStart — Official 18s Ad Preview</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #040711;
+      color: #f8fafc;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .wrap { width: min(960px, 100%); display: grid; gap: 16px; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .top a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: rgba(17,24,45,0.8);
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: radial-gradient(circle at 20% 20%, #1e1b4b, #060914 68%);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.65s ease, transform 0.85s ease;
+      pointer-events: none;
+    }
+    .scene.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .b-red { background: rgba(248,113,113,0.18); color: #f87171; border: 1px solid rgba(248,113,113,0.4); }
+    .b-cyan { background: rgba(34,211,238,0.16); color: #22d3ee; border: 1px solid rgba(34,211,238,0.4); }
+    .b-green { background: rgba(52,211,153,0.18); color: #34d399; border: 1px solid rgba(52,211,153,0.45); }
+    h1 { font-size: clamp(1.8rem, 4.4vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; max-width: 780px; }
+    .grad {
+      background: linear-gradient(120deg, #818cf8, #22d3ee 55%, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p.sub { margin-top: 14px; font-size: clamp(0.95rem, 1.8vw, 1.28rem); color: #cbd5e1; max-width: 640px; }
+    .icon-hero {
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.65);
+      animation: pop 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes pop { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+    .chip {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      background: rgba(17,24,45,0.9);
+      border: 1px solid rgba(148,163,184,0.3);
+    }
+    .chip.red { color: #fca5a5; border-color: rgba(248,113,113,0.4); }
+    .chip.green { color: #6ee7b7; border-color: rgba(52,211,153,0.45); }
+    .cta-pill {
+      margin-top: 26px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #06b6d4);
+      box-shadow: 0 16px 40px rgba(124, 58, 237, 0.55);
+    }
+    .progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: rgba(255,255,255,0.1);
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #22d3ee, #34d399);
+    }
+    .ad-tag {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      background: rgba(0,0,0,0.45);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    button {
+      border: 1px solid rgba(148,163,184,0.3);
+      background: #11182d;
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      border: none;
+    }
+    .tip { font-size: 0.85rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <strong>ReStart • Official 18s YouTube Ad Preview</strong>
+      <a href="index.html">← Back to Website</a>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="ad-tag">Ad • ReStart for Windows</div>
+
+      <!-- Scene 1: Problem -->
+      <section class="scene active" data-start="0" data-end="4.5">
+        <span class="badge b-red">10:30 PM • EXAM TOMORROW</span>
+        <h1>"Just 5 minutes of Reels…"<br /><span class="grad">turned into 2 hours.</span></h1>
+        <div class="chips">
+          <span class="chip red">✕ Instagram Reels</span>
+          <span class="chip red">✕ YouTube Shorts</span>
+          <span class="chip red">✕ PC Games</span>
+        </div>
+      </section>
+
+      <!-- Scene 2: Reveal -->
+      <section class="scene" data-start="4.5" data-end="8.5">
+        <img class="icon-hero" src="icons/icon-512.png" alt="ReStart Logo" />
+        <span class="badge b-cyan">INTRODUCING</span>
+        <h1><span class="grad">ReStart</span> for Windows</h1>
+        <p class="sub">Phones got focus apps. Windows PC students were left behind — until now.</p>
+      </section>
+
+      <!-- Scene 3: Features -->
+      <section class="scene" data-start="8.5" data-end="14">
+        <span class="badge b-green">ALL-IN-ONE STUDY SHIELD</span>
+        <h1>Block distractions.<br /><span class="grad">Grow your Focus Tree.</span></h1>
+        <div class="chips">
+          <span class="chip red">✕ Social Media &amp; Games Blocked</span>
+          <span class="chip green">✓ Study Channels Open</span>
+          <span class="chip green">✓ Mindful 10s Pause (+25 XP)</span>
+          <span class="chip green">✓ Zero Lag • Zero Ads</span>
+        </div>
+      </section>
+
+      <!-- Scene 4: CTA -->
+      <section class="scene" data-start="14" data-end="18.2">
+        <img class="icon-hero" src="icons/icon-512.png" alt="ReStart Logo" style="width:92px;height:92px;border-radius:24px" />
+        <h1>ReStart your time.<br /><span class="grad">Own your future.</span></h1>
+        <p class="sub">100% Free for Windows 10 &amp; 11 • Built by a Student, For Students</p>
+        <a class="cta-pill" href="download.html">Download Free for Windows ↓</a>
+      </section>
+
+      <div class="progress"><span id="bar"></span></div>
+    </div>
+
+    <div class="controls">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="primary" id="playBtn" type="button">Pause</button>
+        <button id="replayBtn" type="button">Replay</button>
+        <button data-jump="0" type="button">Scene 1</button>
+        <button data-jump="4.6" type="button">Scene 2</button>
+        <button data-jump="8.6" type="button">Scene 3</button>
+        <button data-jump="14.1" type="button">Scene 4</button>
+      </div>
+      <span class="tip">Tip: Press <strong>Win + G</strong> (Xbox Game Bar) to screen-record this 18s ad for YouTube!</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 18;
+      const scenes = [...document.querySelectorAll(".scene")];
+      const bar = document.getElementById("bar");
+      const playBtn = document.getElementById("playBtn");
+      let t = 0, playing = true;
+
+      function render() {
+        bar.style.width = Math.min(100, (t / DURATION) * 100) + "%";
+        scenes.forEach((s) => {
+          const st = Number(s.dataset.start), en = Number(s.dataset.end);
+          s.classList.toggle("active", t >= st && t < en);
+        });
+      }
+
+      setInterval(() => {
+        if (!playing) return;
+        t += 0.1;
+        if (t >= DURATION) t = 0;
+        render();
+      }, 100);
+
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "Pause" : "Play";
+      });
+      document.getElementById("replayBtn").addEventListener("click", () => { t = 0; playing = true; playBtn.textContent = "Pause"; render(); });
+      document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => { t = Number(b.dataset.jump); render(); }));
+      render();
+    })();
+  </script>
+</body>
+</html>

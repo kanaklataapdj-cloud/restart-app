@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReStart</string>
+    <string name="guard_service_desc">Detects blocked social media and game apps strictly while a ReStart focus timer is active, redirecting you back to your study session. Educational apps remain open.</string>
+</resources>

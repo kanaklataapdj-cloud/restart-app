@@ -1,0 +1,7 @@
+{
+  "amount_inr": 50,
+  "payee_label": "ReStart App — Early Exit Fee",
+  "upi_id": "",
+  "gateway_checkout_url": "",
+  "note": "Add your verified merchant UPI ID or Razorpay/Cashfree checkout URL here."
+}

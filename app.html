@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ReStart</title>
+  <meta name="theme-color" content="#070a0d" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="app-shell.css" />
+</head>
+<body>
+  <!-- 3D LAUNCH SPLASH -->
+  <div class="splash" id="splashScreen" aria-hidden="true">
+    <div class="splash-3d"><img src="icons/icon-512.png" alt="ReStart" /></div>
+    <div class="splash-word">Re<em>Start</em></div>
+    <div class="splash-sub">Grow Your Focus · Destroy Distractions</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+
+  <!-- AUTH SCREEN -->
+  <section class="auth-screen hidden" id="authScreen">
+    <div class="auth-brand">
+      <img src="icons/icon-512.png" alt="ReStart" />
+      <div class="auth-brand-name">Re<em>Start</em></div>
+      <div class="auth-brand-sub" id="authPlatformSub">Student Focus Suite</div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab" id="tabSignIn">Sign In</button>
+        <button type="button" class="auth-tab active" id="tabSignUp">Sign Up</button>
+      </div>
+
+      <p class="err-msg hidden" id="authError"></p>
+      <div class="verify-box hidden" id="otpBanner"></div>
+
+      <!-- SIGN IN -->
+      <form id="signInForm" class="hidden">
+        <div class="field">
+          <label for="siId">Username, Email, or Phone</label>
+          <input class="input" id="siId" type="text" placeholder="Enter username, email, or phone" required />
+        </div>
+        <div class="field">
+          <label for="siPass">Password</label>
+          <input class="input" id="siPass" type="password" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In &amp; Restore Progress</button>
+        <button type="button" class="link-btn" id="openForgotBtn">Forgot Password?</button>
+      </form>
+
+      <!-- FORGOT PASSWORD -->
+      <form id="forgotForm" class="hidden">
+        <div class="field">
+          <label for="fgPhone">Registered Phone Number</label>
+          <div style="display:flex;gap:8px">
+            <input class="input" id="fgPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required />
+            <button type="button" class="btn btn-surface btn-sm" id="sendForgotOtpBtn" style="white-space:nowrap">Send Code</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fgOtp">6-Digit SMS Code</label>
+          <input class="input tabular" id="fgOtp" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="fgNewPass">New Password</label><input class="input" id="fgNewPass" type="password" placeholder="6+ chars" /></div>
+          <div class="field"><label for="fgNewPass2">Confirm</label><input class="input" id="fgNewPass2" type="password" placeholder="Re-enter" /></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Reset Password &amp; Sign In</button>
+        <button type="button" class="link-btn" id="backToSignInBtn">← Back to Sign In</button>
+      </form>
+
+      <!-- 3-STEP SIGN UP -->
+      <form id="signUpForm">
+        <div class="step-dots" aria-hidden="true">
+          <span class="step-dot active" id="dot1"></span>
+          <span class="step-dot" id="dot2"></span>
+          <span class="step-dot" id="dot3"></span>
+        </div>
+
+        <div id="suStep1">
+          <div class="field"><label for="suName">Full Name</label><input class="input" id="suName" type="text" placeholder="Your full name" /></div>
+          <div class="field"><label for="suDob">Date of Birth</label><input class="input" id="suDob" type="date" value="2008-06-15" /></div>
+          <div class="field"><label for="suEmail">Email ID</label><input class="input" id="suEmail" type="email" placeholder="you@example.com" /></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="suStage">Study Stage</label>
+              <select class="input" id="suStage">
+                <option>High School</option>
+                <option selected>Senior Secondary</option>
+                <option>Competitive Exam Prep</option>
+                <option>University / College</option>
+                <option>Self-Learner</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="suGoal">Primary Focus Goal</label>
+              <select class="input" id="suGoal">
+                <option>Top My Exams</option>
+                <option>Crack Entrance Tests</option>
+                <option>End Endless Scrolling</option>
+                <option>Stop PC / Mobile Gaming</option>
+                <option>Daily Deep Discipline</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="suDailyTarget">Daily Study Target (hours)</label>
+            <input class="input tabular" id="suDailyTarget" type="number" min="1" max="14" value="4" />
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="nextToStep2Btn">Continue to Phone Verification →</button>
+        </div>
+
+        <div id="suStep2" class="hidden">
+          <div class="field">
+            <label for="suPhone">Mobile Number (10 digits)</label>
+            <div style="display:flex;gap:8px">
+              <input class="input" id="suPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" />
+              <button type="button" class="btn btn-surface btn-sm" id="sendSignupOtpBtn" style="white-space:nowrap">Send Code</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="suOtp">Enter 6-Digit Code</label>
+            <input class="input tabular" id="suOtp" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-surface" id="backToStep1Btn">← Back</button>
+            <button type="button" class="btn btn-primary" id="verifyOtpNextBtn">Verify →</button>
+          </div>
+        </div>
+
+        <div id="suStep3" class="hidden">
+          <div class="field"><label for="suPass">Create Password (6+ chars)</label><input class="input" id="suPass" type="password" placeholder="Create strong password" /></div>
+          <div class="field"><label for="suPass2">Confirm Password</label><input class="input" id="suPass2" type="password" placeholder="Re-enter password" /></div>
+          <div class="field"><label for="suUser">Choose Unique Username</label><input class="input" id="suUser" type="text" placeholder="e.g., arjun_focus" /></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-surface" id="backToStep2Btn">← Back</button>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <p class="auth-foot">AI-personalized workspace · ₹0 monthly subscription</p>
+  </section>
+
+  <!-- MAIN INSTALLED APP -->
+  <div class="app-shell hidden" id="appShell">
+    <header class="app-header">
+      <div class="hdr-left">
+        <img src="icons/icon-192.png" alt="ReStart" />
+        <div>
+          <div class="hdr-title">ReStart</div>
+          <div class="hdr-sub" id="hdrUserSub">Student</div>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <span class="chip-gold tabular" id="hdrStreak">0d Streak</span>
+        <span class="chip-pill tabular" id="hdrXP">0 XP</span>
+        <button type="button" class="icon-btn-sm" id="notifBtn" title="Enable comeback alerts">Alerts</button>
+      </div>
+    </header>
+
+    <!-- Animated Comeback Notification Banner (shown if absent 2+ days or previewed) -->
+    <div class="comeback-banner hidden" id="comebackBanner">
+      <div>
+        <strong id="comebackTitle">Your tree missed you!</strong>
+        <p id="comebackText">Step back in for 1 hour today and revive your study momentum.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="dismissComebackBtn">Let's Go</button>
+    </div>
+
+    <main class="app-main">
+      <!-- TAB 1: LIVING FOCUS TREE + TIMER -->
+      <section class="view active" id="view-focus">
+        <div class="grid-2">
+          <!-- Terrarium with Live Growing SVG Tree -->
+          <div class="terrarium">
+            <span class="mote m1"></span>
+            <span class="mote m2"></span>
+            <span class="mote m3"></span>
+            <span class="mote m4"></span>
+
+            <span class="stage-pill" id="treeStagePill">Stage 1 · Living Seed</span>
+            <svg class="tree-stage-svg" id="treeSvg" viewBox="0 0 240 220" aria-label="Your living Focus Tree"></svg>
+
+            <div class="live-clock tabular" id="liveClock">01:00:00</div>
+            <div class="timer-sub" id="timerSub">Finish on time to grow your tree &amp; earn +1 break pass</div>
+            <div class="session-progress"><span id="sessProgressFill"></span></div>
+
+            <div class="break-bar">
+              <div style="text-align:left">
+                <strong id="breakPassLabel">1 Break Pass Ready</strong>
+                <span id="breakPassSub">1 chance per hour of study</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" id="useBreakBtn" disabled>Take Break</button>
+            </div>
+
+            <button type="button" class="btn btn-danger btn-block hidden" id="exitEarlyBtn" style="margin-top:11px">
+              Exit Early — Compulsory ₹50
+            </button>
+          </div>
+
+          <!-- Session Setup -->
+          <div class="card" id="setupPanel">
+            <h3 class="card-title" id="aiGreetingTitle">Start Your Focus Block</h3>
+            <p class="card-sub" id="aiGreetingSub" style="margin-bottom:10px">AI Coach ready to customize your study plan.</p>
+
+            <div class="field">
+              <label for="sessionName">Session Focus Topic</label>
+              <input class="input" id="sessionName" value="Deep Study Session" placeholder="e.g., Core Chapter Revision" />
+            </div>
+
+            <div class="dur-pills">
+              <button type="button" class="dur-btn active" data-hrs="1">1 hr<small>1 break</small></button>
+              <button type="button" class="dur-btn" data-hrs="2">2 hrs<small>2 breaks</small></button>
+              <button type="button" class="dur-btn" data-hrs="3">3 hrs<small>3 breaks</small></button>
+              <button type="button" class="dur-btn" data-hrs="4">4 hrs<small>4 breaks</small></button>
+            </div>
+
+            <div class="field-row" style="margin-bottom:8px">
+              <div class="field" style="margin:0"><label for="custHrs">Manual Hours</label><input class="input tabular" id="custHrs" type="number" min="1" max="12" value="1" /></div>
+              <div class="field" style="margin:0"><label for="custMins">Extra Minutes</label><input class="input tabular" id="custMins" type="number" min="0" max="59" value="0" /></div>
+            </div>
+
+            <div class="rule-callout">
+              <strong>Strict Accountability Rule:</strong> Monthly app fee is <strong>₹0</strong>. Finish your timer to grow your tree and pay ₹0. Leaving before 00:00 requires the compulsory <strong>₹50</strong> unlock fee and resets your tree to a small plant.
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="startSessionBtn">Start Focus &amp; Plant Session</button>
+          </div>
+
+          <!-- Active Session Live Status Card -->
+          <div class="card hidden" id="activePanel">
+            <h3 class="card-title" id="activeTitle">Deep Study Session</h3>
+            <p class="card-sub" id="activeEndInfo" style="margin-bottom:12px">Ends at --:--</p>
+            <div class="rule-callout" id="aiActiveTip">
+              Stay steady. Every completed hour evolves your Focus Tree and unlocks 1 break pass.
+            </div>
+            <div class="card" style="background:var(--bg);margin:0">
+              <div class="card-head"><span class="card-sub">Protected Shield</span><span class="tag-green" id="activeShieldTag">ACTIVE</span></div>
+              <div class="chip-grid" id="activeBlockedPreview"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PERSONAL AI COACH -->
+      <section class="view" id="view-coach">
+        <div class="ai-hero">
+          <div class="ai-tag">Personal AI Study Coach</div>
+          <h3 id="coachHeadline">Tailored to Your Profile</h3>
+          <p id="coachSummary"></p>
+          <div class="ai-prompts">
+            <button type="button" class="ai-chip" data-ai="plan">Build My Study Plan</button>
+            <button type="button" class="ai-chip" data-ai="distracted">I Feel Distracted</button>
+            <button type="button" class="ai-chip" data-ai="tree">Check My Tree</button>
+            <button type="button" class="ai-chip" data-ai="comeback">Preview Comeback Alert</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Ask Your AI Coach</h3>
+          <form class="url-bar" id="aiChatForm">
+            <input class="input" id="aiChatInp" placeholder="Ask about exams, focus, breaks, or motivation..." />
+            <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+          </form>
+          <div class="ai-feed" id="aiFeed"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TASKS + STUDY MUSIC STUDIO -->
+      <section class="view" id="view-studio">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Study Tasks</h3>
+              <span class="chip-pill tabular" id="taskCountChip">0 / 0</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" id="taskBar"></div></div>
+            <form class="task-add" id="taskForm">
+              <input class="input" id="taskInput" placeholder="Add study task..." required />
+              <select class="input" id="taskSubject">
+                <option>Physics</option><option>Maths</option><option>Chemistry</option>
+                <option>Biology</option><option>English</option><option>Coding</option><option>Core</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Study Music &amp; Focus Studio</h3>
+              <span class="tag-green" id="audioBadge">IDLE</span>
+            </div>
+            <p class="card-sub">Offline synthesized music &amp; focus tones — or load your own MP3 track.</p>
+            <div class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="sound-grid">
+              <button type="button" class="snd-btn active" data-snd="off"><strong>Silent</strong><span>Off</span></button>
+              <button type="button" class="snd-btn" data-snd="lofi"><strong>Lo-Fi Chords</strong><span>Warm study keys</span></button>
+              <button type="button" class="snd-btn" data-snd="alpha"><strong>Alpha 40Hz</strong><span>Deep memory tone</span></button>
+              <button type="button" class="snd-btn" data-snd="rain"><strong>Soft Rain</strong><span>Calm masking</span></button>
+              <button type="button" class="snd-btn" data-snd="brown"><strong>Brown Noise</strong><span>Zero distraction</span></button>
+              <button type="button" class="snd-btn" data-snd="ocean"><strong>Ocean Waves</strong><span>Smooth rhythm</span></button>
+            </div>
+            <div class="vol-row">
+              <span>Volume</span>
+              <input type="range" id="volRange" min="0" max="100" value="45" />
+              <strong id="volText" class="tabular">45%</strong>
+            </div>
+            <div class="upload-box">
+              <span id="customTrackName">Play your own MP3 track offline</span>
+              <label class="btn btn-surface btn-sm" style="cursor:pointer">Choose MP3<input type="file" id="mp3Input" accept="audio/*" hidden /></label>
+            </div>
+            <audio id="customAudio" loop hidden></audio>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PLATFORM SHIELD & URL GUARD -->
+      <section class="view" id="view-guard">
+        <div class="card">
+          <h3 class="card-title" id="guardHeading">Distraction Shield</h3>
+          <p class="card-sub" id="guardDesc"></p>
+          <div class="chip-grid" id="blockedChips"></div>
+          <div class="url-bar">
+            <input class="input" id="customBlockInp" placeholder="Add app or domain to block..." />
+            <button type="button" class="btn btn-surface btn-sm" id="addBlockBtn">Add</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Live URL &amp; Anti-Bypass Checker</h3>
+          <p class="card-sub">Stops mobile subdomains (<code>m.instagram.com</code>), Shorts, and games while allowing learning sites.</p>
+          <form class="url-bar" id="urlCheckForm">
+            <input class="input" id="urlCheckInp" placeholder="e.g., m.instagram.com, poki.com, ncert.nic.in" autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">Check</button>
+          </form>
+          <div class="url-res hidden" id="urlCheckRes"></div>
+          <div class="study-grid">
+            <a class="study-link" href="https://ncert.nic.in" target="_blank" rel="noopener">NCERT ↗</a>
+            <a class="study-link" href="https://www.pw.live" target="_blank" rel="noopener">Physics Wallah ↗</a>
+            <a class="study-link" href="https://www.khanacademy.org" target="_blank" rel="noopener">Khan Academy ↗</a>
+            <a class="study-link" href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: STATS, BADGES & PROFILE -->
+      <section class="view" id="view-profile">
+        <div class="stats-row">
+          <div class="stat-tile"><strong id="stMins">0m</strong><span>Studied</span></div>
+          <div class="stat-tile"><strong id="stDone">0</strong><span>Sessions</span></div>
+          <div class="stat-tile"><strong id="stStreak">0d</strong><span>Streak</span></div>
+          <div class="stat-tile"><strong id="stBreaks">0</strong><span>Breaks Used</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title" id="profRank">Stage 1 · Living Seed</h3>
+            <span class="card-sub tabular" id="profXP">0 XP</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="profBar"></div></div>
+          <p class="card-sub" id="profMeta" style="margin-top:8px"></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Weekly Focus Chart</h3><span class="card-sub">Last 7 days</span></div>
+          <div id="weekChart" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">Achievement Badges</h3><span class="tag-green" id="badgeCountTag">0 / 6</span></div>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Session Ledger</h3>
+          <ul class="hist-list" id="histList"></ul>
+        </div>
+        <div class="card" style="display:grid;gap:8px">
+          <button type="button" class="btn btn-surface btn-block" id="exportBtn">Export Study Report (.txt)</button>
+          <button type="button" class="btn btn-danger btn-block" id="signOutBtn">Sign Out</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="App navigation">
+      <button type="button" class="bnav-btn active" data-view="focus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-9"/><path d="M12 13C7 13 5 9 5 6c3 0 7 2 7 7z"/><path d="M12 10c4 0 7-3 7-7-4 0-7 3-7 7z"/></svg>
+        Tree
+      </button>
+      <button type="button" class="bnav-btn" data-view="coach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+        AI Coach
+      </button>
+      <button type="button" class="bnav-btn" data-view="studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Studio
+      </button>
+      <button type="button" class="bnav-btn" data-view="guard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>
+        Guard
+      </button>
+      <button type="button" class="bnav-btn" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Stats
+      </button>
+    </nav>
+  </div>
+
+  <!-- COMPULSORY ₹50 EARLY EXIT MODAL -->
+  <div class="modal-bg hidden" id="exitModal">
+    <div class="modal-box">
+      <h3>Compulsory ₹50 Early Exit</h3>
+      <p>Exiting before 00:00 breaks your streak — your Focus Tree will shrink back to a small plant.</p>
+      <div class="fee-box">
+        <strong>₹50.00</strong>
+        <span id="payPayeeLabel">ReStart App — Early Exit Fee</span>
+        <small id="payRouteNote">Connect your merchant UPI ID or Razorpay checkout in payment-config.js.</small>
+      </div>
+      <a class="btn btn-primary btn-block hidden" id="openPayGatewayBtn" target="_blank" rel="noopener" style="margin-bottom:8px">Pay ₹50 via UPI / Checkout</a>
+      <label class="check-line">
+        <input type="checkbox" id="exitAck" />
+        <span>I understand my Focus Tree will reset to a small plant on early exit.</span>
+      </label>
+      <button type="button" class="btn btn-danger btn-block" id="confirmExitBtn" disabled>Exit Early &amp; Reset Tree</button>
+      <button type="button" class="btn btn-primary btn-block" id="cancelExitBtn" style="margin-top:8px">Protect My Tree (₹0)</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="firebase-config.js"></script>
+  <script src="payment-config.js"></script>
+  <script src="app-shell.js"></script>
+</body>
+</html>
